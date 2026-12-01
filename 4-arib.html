@@ -250,6 +250,7 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 .ps-nav{position:absolute;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-around;background:#fff;border-radius:14px;padding:8px}.ps-nav i{width:16px;height:16px;border-radius:5px;background:#B9D1CD}.ps-nav i.on{background:#147E85}
 .chip{position:absolute;z-index:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#044C50;background:linear-gradient(135deg,#76F69A,#00FF91);box-shadow:0 12px 24px -8px #00FF91;animation:fl 4s ease-in-out infinite}.c1{left:6%;top:40px}.c2{right:2%;bottom:60px;background:linear-gradient(135deg,#4DDBE5,#D3F6F8);box-shadow:0 12px 24px -8px #4DDBE5}
 @media(max-width:800px){.app-card{grid-template-columns:1fr;padding:28px 18px;text-align:center}.app-copy h2{font-size:28px}.app-copy p{margin-inline:auto}.store{justify-content:center}.app-phones{height:400px;order:-1}.ph2{width:170px;height:350px}.p-front{margin-left:-40px}.p-back{margin-left:-150px}.ph2s{padding-top:24px}}
+.pc.pimg{background:#fff;border:1px solid var(--line);border-style:solid;height:clamp(78px,11vw,104px);justify-content:center;padding:10px 14px}.pc.pimg img{max-width:100%;max-height:100%;object-fit:contain;display:block;margin:auto}
 </style>
 </head>
 <body>
@@ -342,16 +343,14 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 <div class="join"></div>
 <section class="wrap prov" id="providers" aria-labelledby="prov-h">
  <h2 id="prov-h">جهات تمويل <em>موثوقة</em></h2>
- <p class="provp"><span class="ph">نموذج توضيحي</span> أماكن مخصّصة للجهات. لا توجد أسماء أو شراكات أو تراخيص معتمدة هنا بعد.</p>
- <div class="owl-carousel owl-theme" id="providersCarousel" aria-label="أماكن شعارات جهات التمويل (نموذج توضيحي)">
-<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
+ <p class="provp"><span class="ph">نموذج توضيحي</span> شعارات توضيحية للعرض فقط، ولا تعني وجود شراكة أو ترخيص أو توصية.</p>
+ <div class="owl-carousel owl-theme" id="providersCarousel" aria-label="شعارات جهات تمويل (نموذج توضيحي)">
+<div class="pc pimg"><img src="assets/bank/image%20copy%202.png" alt="شعار جهة تمويل (نموذج توضيحي)" loading="lazy" draggable="false"></div>
+<div class="pc pimg"><img src="assets/bank/image%20copy%203.png" alt="شعار جهة تمويل (نموذج توضيحي)" loading="lazy" draggable="false"></div>
+<div class="pc pimg"><img src="assets/bank/image%20copy%204.png" alt="شعار جهة تمويل (نموذج توضيحي)" loading="lazy" draggable="false"></div>
+<div class="pc pimg"><img src="assets/bank/image%20copy%205.png" alt="شعار جهة تمويل (نموذج توضيحي)" loading="lazy" draggable="false"></div>
+<div class="pc pimg"><img src="assets/bank/image%20copy.png" alt="شعار جهة تمويل (نموذج توضيحي)" loading="lazy" draggable="false"></div>
+<div class="pc pimg"><img src="assets/bank/image.png" alt="شعار جهة تمويل (نموذج توضيحي)" loading="lazy" draggable="false"></div>
 </div>
  <div class="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>أريب وسيط رقمي، والتمويل تقدمه الجهة الممولة.</div>
 </section>
@@ -441,7 +440,7 @@ document.querySelectorAll('[data-info]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>{el('modalText').textContent=b.dataset.modal;el('modal').showModal()}));
 el('closeModal').addEventListener('click',()=>el('modal').close());calc();
 (function(){var c=document.getElementById('providersCarousel');
-if(window.jQuery&&jQuery.fn.owlCarousel){jQuery(c).owlCarousel({rtl:true,loop:true,margin:14,nav:false,dots:false,autoplay:true,autoplayTimeout:2600,autoplaySpeed:700,autoplayHoverPause:true,smartSpeed:700,responsive:{0:{items:2},520:{items:3},800:{items:4},1050:{items:6}}})}
+if(window.jQuery&&jQuery.fn.owlCarousel){jQuery(c).owlCarousel({rtl:true,loop:true,margin:14,nav:false,dots:false,autoplay:true,autoplayTimeout:2600,autoplaySpeed:700,autoplayHoverPause:true,smartSpeed:700,responsive:{0:{items:2},520:{items:3},800:{items:4},1050:{items:5}}})}
 else{c.classList.add('pfb')}})();
 </script>
 </body></html>

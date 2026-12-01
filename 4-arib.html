@@ -7,6 +7,7 @@
 <meta name="description" content="Arib - جرّب قرارك قبل ما تختار تمويلك.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
 <style>
 :root{--ink:#072A2C;--deep:#044C50;--teal:#0D5459;--mid:#147E85;--aqua:#4DDBE5;--mint:#D3F6F8;--mint2:#EAFFF6;--soft:#E2F4F1;--bg:#F1F5F6;--green:#76F69A;--neon:#00FF91;--line:#E4EEEC;--muted:#4C5F5C;--muted2:#33504C;--edge:#B9D1CD;--acc:#0E9C86}
 *{box-sizing:border-box}
@@ -227,6 +228,7 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 .footer-social p{margin:0;font-size:12px;color:#ffffffb8}
 @media(max-width:700px){.ph{display:inline-block;background:#fff3c4;color:#6b5200;border-radius:999px;padding:0 10px;font-weight:700;font-size:11px;margin-inline-end:6px}.pgrid{grid-template-columns:repeat(3,1fr)}.footer-links{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.footer-links{gap:30px 20px}.journey-section .wrap{width:94%}}
+.owl-carousel .owl-item .pc{margin:6px 2px 14px}.pfb{display:grid!important;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:700px){.pfb{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -320,14 +322,16 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 <section class="wrap prov" id="providers" aria-labelledby="prov-h">
  <h2 id="prov-h">جهات تمويل <em>موثوقة</em></h2>
  <p class="provp"><span class="ph">نموذج توضيحي</span> أماكن مخصّصة للجهات. لا توجد أسماء أو شراكات أو تراخيص معتمدة هنا بعد.</p>
- <div class="pgrid">
-  <div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-  <div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-  <div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-  <div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-  <div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
-  <div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
- </div>
+ <div class="owl-carousel owl-theme" id="providersCarousel" aria-label="أماكن شعارات جهات التمويل (نموذج توضيحي)">
+<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
+<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
+<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
+<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
+<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
+<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
+<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
+<div class="pc"><div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></div><b>جهة تمويل</b><small>مثال: مكان الشعار</small></div>
+</div>
  <div class="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>أريب وسيط رقمي، والتمويل تقدمه الجهة الممولة.</div>
 </section>
 <div class="join"></div>
@@ -370,6 +374,8 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
  </div><p>جميع الحقوق محفوظة لأريب © 2026</p></div>
 </div></footer>
 <dialog class="modal" id="modal"><h3>النسخة التجريبية</h3><p id="modalText"></p><button class="pill dark" id="closeModal">تمام</button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 <script>
 const el=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
 let type='شخصي',priority='تكلفة إجمالية أقل',scenario='short',terms={short:12,long:24};const r=.08/12;
@@ -394,5 +400,8 @@ const info=[['القسط الشهري','المبلغ الدوري المطلوب
 document.querySelectorAll('[data-info]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.info;el('explainNum').textContent=i+1;el('explainTitle').textContent=info[i][0];el('explainBody').textContent=info[i][1];sel('[data-info]',b)}));
 document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>{el('modalText').textContent=b.dataset.modal;el('modal').showModal()}));
 el('closeModal').addEventListener('click',()=>el('modal').close());calc();
+(function(){var c=document.getElementById('providersCarousel');
+if(window.jQuery&&jQuery.fn.owlCarousel){jQuery(c).owlCarousel({rtl:true,loop:true,margin:14,nav:false,dots:false,autoplay:true,autoplayTimeout:2600,autoplaySpeed:700,autoplayHoverPause:true,smartSpeed:700,responsive:{0:{items:2},520:{items:3},800:{items:4},1050:{items:6}}})}
+else{c.classList.add('pfb')}})();
 </script>
 </body></html>

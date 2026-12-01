@@ -11,14 +11,15 @@
 <style>
 :root{--ink:#072A2C;--deep:#044C50;--teal:#0D5459;--mid:#147E85;--aqua:#4DDBE5;--mint:#D3F6F8;--mint2:#EAFFF6;--soft:#E2F4F1;--bg:#F1F5F6;--green:#76F69A;--neon:#00FF91;--line:#E4EEEC;--muted:#4C5F5C;--muted2:#33504C;--edge:#B9D1CD;--acc:#0E9C86}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff 0,#F4FBF9 30%,#fff 60%);line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
+body{margin:0;max-width:100%;font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff 0,#F4FBF9 30%,#fff 60%);line-height:1.6;overflow-x:hidden}
+@supports(overflow:clip){html,body{overflow-x:clip}}
 a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer}
 svg{display:block}
 .wrap{width:min(1120px,92%);margin:auto}
 /* header */
 header{background:#fff;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:clamp(10px,2.6vw,34px);height:66px}
+header .wrap{display:flex;align-items:center;gap:clamp(10px,2.6vw,34px);height:66px;justify-content: space-between;}
 .logo img{height:40px;width:auto}
 nav{display:flex;gap:clamp(12px,3vw,38px);font-weight:700;font-size:clamp(11px,1.6vw,14px);margin-inline-start:auto;margin-inline-end:auto}
 nav a{padding:6px 2px;border-bottom:2px solid transparent}
@@ -29,9 +30,13 @@ nav a.on,nav a:hover{border-color:var(--acc)}
 .pill.out{background:#fff;border-color:var(--edge);color:var(--ink);font-weight:600}
 .pill.lg{height:52px;font-size:17px;padding:0 34px;gap:18px}
 .pill.neon{background:linear-gradient(110deg,var(--mint2),var(--green));color:var(--ink);width:100%;height:46px;font-size:14px}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-actions .calc-cta{background:#fff;border-color:var(--edge);color:var(--ink);box-shadow:0 6px 16px #0d545914}
+.hero-actions .calc-cta:hover{border-color:var(--acc);background:var(--soft)}
+.hero-actions svg{flex:none}
 .license{background:linear-gradient(90deg,#044C50,#0D5459 50%,#044C50);color:#fff;text-align:center;font-weight:700;font-size:clamp(11px,1.7vw,14px);padding:11px 8px;display:flex;gap:12px;justify-content:center;align-items:center}
 /* hero */
-.hero{padding:clamp(24px,5vw,56px) 0 34px;background:radial-gradient(60% 70% at 18% 55%,#D9F5EE,transparent 70%),radial-gradient(40% 40% at 90% 0,#EAFFF6,transparent)}
+.hero{padding:clamp(24px,5vw,56px) 0 0;background:radial-gradient(60% 70% at 18% 55%,#D9F5EE,transparent 70%),radial-gradient(40% 40% at 90% 0,#EAFFF6,transparent)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:20px}
 h1{font-size:clamp(26px,5.2vw,54px);white-space:nowrap;line-height:1.38;margin:0 0 12px;font-weight:800;color:var(--ink);letter-spacing:-.5px}
 h1 em,h2 em{font-style:normal;color:var(--acc)}
@@ -66,13 +71,10 @@ h2{font-size:clamp(22px,3.8vw,36px);margin:4px 0 14px;font-weight:800;line-heigh
 .tabs button svg{width:17px;height:17px}
 .tabs button[aria-pressed=true]{background:linear-gradient(120deg,var(--deep),var(--teal));color:#fff;border-color:var(--deep)}
 .inp{flex:1;position:relative}
-.inp input{width:100%;height:42px;border-radius:10px;border:1px solid #D9E8E5;background:#fff;padding:0 14px 0 54px;font-weight:700;font-size:15px;direction:ltr;text-align:left;box-shadow:inset 0 1px 3px #0d54590a}
+.inp input{width:100%;height:42px;border-radius:10px;border:1px solid #D9E8E5;background:#fff;padding:0 14px 0 54px;font-weight:700;font-size:15px;direction:ltr;text-align:right;box-shadow:inset 0 1px 3px #0d54590a}
 .inp small{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;font-weight:600}
-.inp input{padding-left:14px;padding-right:50px;text-align:right}
-.inp small{left:auto;right:14px}
-.inp input{padding:0 52px 0 14px;text-align:left}
-.rng{flex:1;display:flex;align-items:center;gap:14px}
-.rng output{font-weight:700;font-size:13px;min-width:56px}
+.rng{flex:1;display:flex;align-items:center;gap:4px}
+.rng output{font-weight:700;font-size:11px;min-width:56px}
 input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:5px;border-radius:5px;background:linear-gradient(90deg,#b8ece6,#9fd9d3);outline:none;direction:rtl}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #14B8A0;box-shadow:0 2px 8px #0d545940;cursor:pointer}
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:5px solid #14B8A0;cursor:pointer}
@@ -154,19 +156,20 @@ details{margin-top:14px;font-size:12px;color:var(--muted)}summary{cursor:pointer
 .role .sym .l{width:70%}
 .src{margin:16px auto 0;width:max-content;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 16px;font-size:12px;color:var(--muted2);display:flex;gap:8px;align-items:center}
 .src svg{width:14px;height:14px;color:var(--teal);flex:none}
-/* summary */
-.sum{border-radius:26px;background:linear-gradient(115deg,#C9F8E9,#E8FBF4 55%,#F3FCF9);padding:clamp(18px,3.4vw,32px) clamp(16px,4vw,40px);position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;direction:rtl}
-.sum .tick{position:absolute;left:3%;top:50%;transform:translateY(-35%);width:clamp(90px,15vw,170px);opacity:.9}
-.sum .c{position:relative;z-index:1;grid-column:1;width:100%}.sum{padding-left:clamp(110px,20vw,220px)}
-.sum h2{margin:0 0 4px;font-size:clamp(22px,4vw,34px)}
-.sum p{margin:0 0 14px;font-size:clamp(12px,1.8vw,15px);color:var(--muted2)}
-.sg{display:grid;grid-template-columns:repeat(3,1fr);background:#ffffffee;border-radius:14px;padding:14px 10px;box-shadow:0 6px 16px #0d54590d}
-.sg>div{padding:0 12px;border-inline-start:1px solid #dfede8;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
-.sg>div:first-child{border:0}
-.sg svg{width:18px;height:18px;color:var(--teal);grid-row:span 2}
-.sg small{font-size:clamp(10px,1.5vw,12px);color:var(--muted);font-weight:600;line-height:1.3}
-.sg b{font-size:clamp(11px,1.9vw,16px);font-weight:800;line-height:1.3}
-.acts{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+/* why choose Arib */
+.why-arib{--why-primary:#4DDBE5;position:relative;overflow:hidden;border:1px solid #bceff2;border-radius:28px;padding:clamp(28px,5vw,50px) clamp(14px,4vw,42px);background:radial-gradient(circle at 8% 10%,#4DDBE533 0,transparent 27%),radial-gradient(circle at 94% 90%,#4DDBE524 0,transparent 29%),linear-gradient(145deg,#f4fcfc,#ecf8f8);box-shadow:0 20px 50px #4ddbe51c}
+.why-arib:before,.why-arib:after{content:'';position:absolute;border-radius:50%;border:1px solid #4ddbe53d;pointer-events:none}.why-arib:before{width:190px;height:190px;right:-100px;top:-105px}.why-arib:after{width:140px;height:140px;left:-75px;bottom:-80px}
+.why-head{position:relative;z-index:1;text-align:center;margin-bottom:24px}
+.why-title{display:flex;align-items:center;justify-content:center;gap:16px;margin:0;color:var(--teal);font-size:clamp(24px,3.8vw,34px);font-weight:900}.why-title:before,.why-title:after{content:'';width:clamp(46px,9vw,105px);height:2px;background:linear-gradient(90deg,transparent,var(--why-primary))}.why-title:after{background:linear-gradient(90deg,var(--why-primary),transparent)}
+.why-head p{margin:3px 0 0;color:var(--muted);font-size:clamp(13px,1.7vw,15px)}
+.why-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin:auto}
+.why-card{position:relative;min-width:0;min-height:190px;padding:24px 18px 20px;overflow:hidden;border:1px solid #e6efed;border-radius:22px;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 30px #0d54590b;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.why-card:before{content:'';position:absolute;top:0;right:18%;left:18%;height:3px;border-radius:0 0 5px 5px;background:linear-gradient(90deg,transparent,var(--why-primary),transparent)}
+.why-card:hover{transform:translateY(-4px);border-color:var(--why-primary);box-shadow:0 18px 36px #4ddbe529}
+.why-icon{width:58px;height:58px;margin-bottom:12px;border-radius:18px;display:grid;place-items:center;color:#07555b;background:linear-gradient(145deg,#e9fdff,var(--why-primary));box-shadow:inset 0 0 0 1px #ffffff99,0 8px 20px #4ddbe54a}
+.why-icon svg{width:31px;height:31px;filter:drop-shadow(0 3px 4px #0d54592b)}
+.why-card h3{margin:0 0 6px;font-size:clamp(15px,2vw,18px);font-weight:900;color:var(--teal)}
+.why-card p{max-width:330px;margin:0;color:#5b6f6b;font-size:clamp(12px,1.55vw,14px);line-height:1.75}
 /* footer */
 footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:34px}
 .fg{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr;gap:20px;padding:26px 0 14px;align-items:start}
@@ -179,17 +182,27 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 .modal::backdrop{background:#072a2caa;backdrop-filter:blur(4px)}
 .modal p{font-size:14px}
 @media(max-width:560px){
- header .wrap{height:56px;gap:8px}.logo img{height:32px}
- nav{gap:12px}.pill{padding:0 12px;font-size:10.5px;height:32px}.hbtns{gap:6px}
- .calc{grid-template-columns:1fr;gap:16px}.res{order:-1}
+ header{border-bottom-color:#dcebe8;box-shadow:0 5px 18px #0d54590c}
+ header .wrap{width:100%;height:64px;padding:0 12px;gap:10px}.logo{display:flex;align-items:center}.logo img{height:35px}
+ nav{gap:12px}.pill{padding:0 12px;font-size:10.5px;height:32px}.hbtns{gap:8px;margin-inline-start:auto}
+ .hbtns .pill.out{height:40px;padding:0 13px;border-color:#c4dcda;background:#fbfefd;font-size:11px;box-shadow:0 4px 12px #0d54590d}
+ .header-menu{width:42px;min-width:42px;height:42px!important;padding:0!important;border-radius:14px!important;box-shadow:0 7px 16px #044c5030!important}
+ .header-menu svg{width:19px;height:19px}
+ .hero .wrap{grid-template-columns:1fr}
+ .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+ .hero-actions .pill{width:100%;height:42px;padding:0 7px;font-size:11px;gap:6px}
+ .hero-actions svg{width:16px;height:16px}
+ .calc{grid-template-columns:minmax(0,1fr);gap:16px}
+ .calc>*,.sc>*,.cards,.card{min-width:0}
  .row .lab{flex-basis:92px}.row{gap:8px}
- .sc{grid-template-columns:1fr}.sc .txt{order:-1}
+ .funding-type-label{display:none}
+ .sc{grid-template-columns:minmax(0,1fr)}.sc .txt{order:-1}
+ .cards{grid-template-columns:minmax(0,1fr);width:100%}
  .of{grid-template-columns:1fr}.of .sheetwrap{order:2}
  .roles{grid-template-columns:1fr;gap:26px}.roles:before{display:none}
  .fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}
- .sg{grid-template-columns:1fr;gap:10px}.sg>div{border:0}
  .chips{grid-template-columns:1fr}
- .sum{padding-left:20px}.sum .tick{opacity:.25;top:auto;bottom:10px;transform:none}h1{white-space:normal}
+ .why-arib{padding:24px 8px;border-radius:22px}.why-head{margin-bottom:16px}.why-title{gap:7px;font-size:21px}.why-title:before,.why-title:after{width:32px}.why-head p{font-size:11px}.why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.why-card{min-height:160px;padding:14px 6px 12px;border-radius:16px}.why-icon{width:44px;height:44px;border-radius:14px;margin-bottom:8px}.why-icon svg{width:24px;height:24px}.why-card h3{font-size:12px;margin-bottom:4px}.why-card p{font-size:10px;line-height:1.65}h1{white-space:normal}
  nav{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -209,14 +222,14 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 .journey-proof{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 11px;border:1px solid rgba(77,219,229,.45);border-radius:999px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 16px rgba(77,219,229,.09);color:#ffffffe0;font-size:11px;font-weight:800;backdrop-filter:blur(8px)}
 .journey-proof i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#76F69A;color:#072A2C;display:grid;place-items:center;font-size:11px}
 .journey-visual-new{position:absolute;z-index:10;top:14px;bottom:64px;left:0;width:52%;overflow:hidden}
-.journey-visual-new:before{content:'';position:absolute;top:8px;right:14px;bottom:18px;left:14px;border:4px solid rgba(118,246,154,.75);border-bottom:0;border-radius:95px 95px 0 0;box-shadow:0 0 18px rgba(118,246,154,.45)}
-.journey-visual-new img{position:absolute;z-index:2;bottom:-3px;left:-4px;width:108%;height:100%;max-width:none;object-fit:contain;object-position:center bottom}
+.journey-visual-new:before{content:'';position:absolute;top:8px;right:20px;bottom:18px;left:14px;border:4px solid rgba(118,246,154,.75);border-bottom:0;border-radius:95px 95px 0 0;box-shadow:0 0 18px rgba(118,246,154,.45)}
+.journey-visual-new img{position:absolute;z-index:2;bottom:-3px;left:-4px;width:104%;height:100%;max-width:none;object-fit:contain;object-position:center bottom}
 .journey-cta-button{position:absolute;z-index:30;right:22px;bottom:18px;left:22px;height:52px;border:0;border-radius:999px;background:#4DDBE5;color:#072A2C;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 20px rgba(77,219,229,.42),inset 0 -2px 0 rgba(0,0,0,.08)}
 .journey-cta-button:hover{background:#3CC9D3}
 .premium-footer{position:relative;isolation:isolate;margin-top:34px;padding:38px 0 28px;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 45%,rgba(13,84,89,.72),transparent 48%),linear-gradient(160deg,#064B50 0%,#032D31 52%,#04292D 100%)}
 .premium-footer:after{content:'';position:absolute;z-index:-1;right:-68px;bottom:-105px;width:180px;height:300px;border:22px solid rgba(20,126,133,.2);border-bottom:0;border-radius:100px 100px 0 0;transform:rotate(18deg)}
 .footer-brand{padding-bottom:25px;border-bottom:1px solid rgba(118,246,154,.38);box-shadow:0 10px 18px -18px #76F69A;text-align:center}
-.footer-brand img{height:72px;width:auto;margin:auto}
+.footer-brand img{height:54px;width:auto;margin:auto}
 .footer-brand p{max-width:350px;margin:10px auto 0;font-size:12px;line-height:1.85;color:#ffffffa6}
 .footer-links{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 44px;padding:28px 8px;font-size:13px;text-align:right}
 .footer-links h3{margin:0 0 10px;font-size:15px;font-weight:800;color:#76F69A}
@@ -228,7 +241,7 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 .footer-social p{margin:0;font-size:12px;color:#ffffffb8}
 @media(max-width:700px){.ph{display:inline-block;background:#fff3c4;color:#6b5200;border-radius:999px;padding:0 10px;font-weight:700;font-size:11px;margin-inline-end:6px}.pgrid{grid-template-columns:repeat(3,1fr)}.footer-links{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.footer-links{gap:30px 20px}.journey-section .wrap{width:94%}}
-.owl-carousel .owl-item .pc{margin:6px 2px 14px}.pfb{display:grid!important;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:700px){.pfb{grid-template-columns:repeat(2,1fr)}}
+.owl-carousel{max-width:100%;overflow:hidden}.owl-carousel .owl-stage-outer{max-width:100%;overflow:hidden}.owl-carousel .owl-item .pc{margin:6px 2px 14px}.pfb{display:grid!important;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:700px){.pfb{grid-template-columns:repeat(2,1fr)}}
 
 .app-section{padding:30px 0}.app-card{position:relative;overflow:hidden;border-radius:32px;background:linear-gradient(135deg,#EAFFF6 0%,#D3F6F8 60%,#B9F5E4 100%);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;padding:40px 48px;box-shadow:0 24px 60px -24px rgba(4,76,80,.35);border:1px solid #fff}
 .blob{position:absolute;border-radius:50%;filter:blur(8px);opacity:.55}.b1{width:300px;height:300px;background:radial-gradient(#76F69A,transparent 70%);top:-80px;right:-60px}.b2{width:340px;height:340px;background:radial-gradient(#4DDBE5,transparent 70%);bottom:-120px;left:-80px}
@@ -249,7 +262,7 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 .ps-btn{background:#044C50;color:#fff;text-align:center;border-radius:12px;padding:8px;font-size:12px;margin-top:4px}
 .ps-nav{position:absolute;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-around;background:#fff;border-radius:14px;padding:8px}.ps-nav i{width:16px;height:16px;border-radius:5px;background:#B9D1CD}.ps-nav i.on{background:#147E85}
 .chip{position:absolute;z-index:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#044C50;background:linear-gradient(135deg,#76F69A,#00FF91);box-shadow:0 12px 24px -8px #00FF91;animation:fl 4s ease-in-out infinite}.c1{left:6%;top:40px}.c2{right:2%;bottom:60px;background:linear-gradient(135deg,#4DDBE5,#D3F6F8);box-shadow:0 12px 24px -8px #4DDBE5}
-@media(max-width:800px){.app-card{grid-template-columns:1fr;padding:28px 18px;text-align:center}.app-copy h2{font-size:28px}.app-copy p{margin-inline:auto}.store{justify-content:center}.app-phones{height:400px;order:-1}.ph2{width:170px;height:350px}.p-front{margin-left:-40px}.p-back{margin-left:-150px}.ph2s{padding-top:24px}}
+@media(max-width:800px){.app-card{grid-template-columns:1fr;padding:28px 18px;text-align:center}.app-copy h2{font-size:28px}.app-copy p{margin-inline:auto}.store{justify-content:center}.app-phones{height:400px;order:-1}.ph2{width:170px;height:350px}.p-front{margin-left:-40px}.p-back{margin-left:-120px}.ph2s{padding-top:24px}}
 .pc.pimg{background:#fff;border:1px solid var(--line);border-style:solid;height:clamp(78px,11vw,104px);justify-content:center;padding:10px 14px}.pc.pimg img{max-width:100%;max-height:100%;object-fit:contain;display:block;margin:auto}
 .store.flex{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.store .h-\[43px\],.store>a{display:flex;height:43px;min-width:118px;align-items:center;justify-content:center;gap:8px;border-radius:9px;background:#000;padding:0 12px;text-align:left;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);text-decoration:none;transition:none}.store>a:hover{transform:none}.store svg{width:24px;height:24px;flex-shrink:0}.store .fill-white{fill:#fff}.store .leading-none{line-height:1;display:block}.store .leading-none .block{display:block}.store .leading-none .block:first-child{font-size:7px;text-transform:uppercase;opacity:1}.store .leading-none .block+.block{font-size:13px;font-weight:600;margin-top:2px;font-family:Arial,sans-serif}.store>a:nth-child(2) .leading-none .block:first-child{text-transform:none}
 </style>
@@ -258,16 +271,16 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 <header><div class="wrap">
  <a class="logo" href="#" aria-label="Arib أريب"><img src="data:image/png;base64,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" alt="أريب Arib"></a>
  <nav><a class="on" href="#calculator">احسب</a><a href="#scenarios">جرّب</a><a href="#understand">افهم</a><a href="#decision">قارن</a></nav>
- <div class="hbtns"><button class="pill out" data-modal="تسجيل الدخول سيكون متاحاً قريباً."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>تسجيل الدخول</button><a class="pill dark" href="#calculator">ابدأ تجربتك الآن</a></div>
+ <div class="hbtns"><button class="pill out" data-modal="تسجيل الدخول سيكون متاحاً قريباً."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>تسجيل الدخول</button><a class="pill dark header-menu" href="#calculator" aria-label="ابدأ تجربتك الآن"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
 </div></header>
 <div class="license"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg>مرخصة من البنك المركزي السعودي (ساما)</div>
 <main>
 <section class="hero"><div class="wrap">
- <div><h1>قبل ما تختار<br>تمويلك، <em>جرّب قرارك.</em></h1><p>ابدأ بحسبة، وشوف كيف تتغيّر خياراتك.</p><a class="pill dark lg" href="#calculator">ابدأ تجربتك <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></a></div>
+ <div><h1>قبل ما تختار<br>تمويلك، <em>جرّب قرارك.</em></h1><p>قارن عروض التمويل من جهات موثوقة، واحسب أقساطك بسهولة، واختر التمويل الأنسب لك بكل عدل ووضوح.</p><div class="hero-actions"><a class="pill out lg calc-cta" href="#calculator"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h3.5"/></svg><span>جرّب الحاسبة الآن</span></a><a class="pill dark lg" href="#scenarios"><span>سجل دخولك</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></a></div></div>
  <div class="vis" role="img" aria-label="مدد التمويل">
   <div class="sheet s1"><strong>24</strong><small>شهراً</small><i></i><i></i><div class="bars"><b style="height:35%"></b><b style="height:60%"></b><b style="height:90%"></b></div></div>
-  <div class="sheet s2"><strong>36</strong><small>شهراً</small><i></i><i></i><div class="bars"><b style="height:35%"></b><b style="height:60%"></b><b style="height:90%"></b></div></div>
-  <div class="sheet s3"><strong>48</strong><small>شهراً</small><i></i><i></i><div class="bars"><b style="height:35%"></b><b style="height:60%"></b><b style="height:90%"></b></div></div>
+  <div class="sheet s2"><strong>48</strong><small>شهراً</small><i></i><i></i><div class="bars"><b style="height:35%"></b><b style="height:60%"></b><b style="height:90%"></b></div></div>
+  <div class="sheet s3"><strong>60</strong><small>شهراً</small><i></i><i></i><div class="bars"><b style="height:35%"></b><b style="height:60%"></b><b style="height:90%"></b></div></div>
   <svg class="curve" viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true"><path d="M5 135C150 125 260 60 420 20 460 10 480 8 495 6" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M5 135C150 125 260 60 420 20 460 10 480 8 495 6" fill="none" stroke="#14C4A5" stroke-width="4.5" stroke-linecap="round"/><circle cx="262" cy="62" r="12" fill="#4DDBE5" stroke="#fff" stroke-width="4"/></svg>
  </div>
 </div></section>
@@ -276,7 +289,7 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
  <div>
   <span class="tag">نقطة البداية</span>
   <h2>خلّنا نبدأ بأرقامك</h2>
-  <div class="row"><div class="lab">نوع التمويل</div>
+  <div class="row"><div class="lab funding-type-label">نوع التمويل</div>
    <div class="tabs">
     <button data-type="شخصي" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>شخصي</button>
     <button data-type="سيارات" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-3l2-5h14l2 5v3zM3 15v3h3v-3M18 15v3h3v-3"/><circle cx="7.5" cy="12.5" r=".6"/><circle cx="16.5" cy="12.5" r=".6"/></svg>سيارات</button>
@@ -290,10 +303,9 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
  </div>
  <div class="res" aria-live="polite">
   <div class="est"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>نتيجة تقديرية</div>
-  <div class="big"><div><span class="u">ريال</span></div><div style="flex:1"><strong id="principal">-</strong></div><div><small>مبلغ التمويل<br>المتوقع</small></div></div>
+  <div class="big"><div><small>مبلغ التمويل<br>المتوقع</small></div><div style="flex:1"><strong id="principal">-</strong></div><div><span class="u">ريال</span></div></div>
   <hr>
-  <div class="big"><div><span class="u">ريال</span></div><div style="flex:1"><strong id="monthly">-</strong></div><div><small>القسط الشهري<br>المتوقع</small></div></div>
-  <a class="pill neon" href="#scenarios"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>جرّب السيناريوهات</a>
+  <div class="big"><div><small>القسط الشهري<br>المتوقع</small></div><div style="flex:1"><strong id="monthly">-</strong></div><div><span class="u">ريال</span></div></div>
   <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>الأرقام تقديرية وليست عرضاً تمويلياً.</p>
  </div>
 </section>
@@ -354,15 +366,14 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
  <div class="src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>أريب وسيط رقمي، والتمويل تقدمه الجهة الممولة.</div>
 </section>
 <div class="join"></div>
-<section class="wrap sum" id="decision">
- <svg class="tick" viewBox="0 0 120 120" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="30" fill="#ffffff55" stroke="#9fe8d3" stroke-width="4"/><path d="M28 62l22 22 44-50" fill="none" stroke="#12b594" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
- <div class="c"><h2>قرارك، <em>بالصورة الكاملة.</em></h2><p>ملخص احتياجاتك الحالية قبل الانتقال لمقارنة العروض.</p>
-  <div class="sg" aria-live="polite">
-   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><small>احتياجك</small><b id="summaryType">تمويل شخصي</b></div>
-   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><small>المدة التي جرّبتها</small><b id="summaryTerm">12 شهراً</b></div>
-   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><small>أولويتك في المقارنة</small><b id="summaryPriority">تكلفة إجمالية أقل</b></div>
-  </div>
-  <div class="acts"><button class="pill dark lg" style="height:42px;font-size:14px" data-modal="خدمة مقارنة العروض ستكون متاحة قريباً.">ابدأ مقارنة العروض <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><a class="pill out lg" style="height:42px;font-size:14px" href="#calculator">عدّل الحسبة</a></div></div>
+<section class="wrap why-arib" id="decision" aria-labelledby="why-arib-title">
+ <div class="why-head"><h2 class="why-title" id="why-arib-title">ليه تختار أريب؟</h2><p>تجربة تمويل رقمية موثوقة، أسرع، وأوضح.</p></div>
+ <div class="why-grid">
+  <article class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 3.3v5.7c0 4.8-3.2 8.5-8 10-4.8-1.5-8-5.2-8-10V5.8z"/><path d="M8.5 12l2.2 2.2 4.8-5"/></svg></div><h3>موثوقية وشفافية</h3><p>من جهات تمويل معتمدة وموثوقة في المملكة.</p></article>
+  <article class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/><path d="M3.5 7.5l5-4 6 4 6-5"/></svg></div><h3>مقارنة ذكية</h3><p>قارن بين عدة عروض بسهولة واختر الأنسب لك.</p></article>
+  <article class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3M18.5 6.5l1.5-1.5"/></svg></div><h3>سرعة في الإنجاز</h3><p>احصل على عروضك بسرعة وابدأ خلال دقائق.</p></article>
+  <article class="why-card"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><path d="M4 13H3a2 2 0 00-2 2v3a2 2 0 002 2h2v-7zM20 13h1a2 2 0 012 2v3a2 2 0 01-2 2h-2v-7zM19 20c-1 1.3-2.7 2-5 2h-2"/></svg></div><h3>دعم في كل خطوة</h3><p>فريق دعم متخصص يساعدك من البداية حتى اكتمال التمويل.</p></article>
+ </div>
 </section>
 <div class="join"></div>
 <section class="journey-section" aria-labelledby="cta-journey-heading"><div class="wrap">
@@ -431,7 +442,7 @@ footer{background:linear-gradient(90deg,#033F43,#072A2C);color:#fff;margin-top:3
 const el=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
 let type='شخصي',priority='تكلفة إجمالية أقل',scenario='short',terms={short:12,long:24};const r=.08/12;
 const payment=(p,n)=>p*r/(1-Math.pow(1+r,-n));
-function summary(){el('summaryType').textContent='تمويل '+type;el('summaryTerm').textContent=terms[scenario]+' شهراً';el('summaryPriority').textContent=priority}
+function summary(){}
 function calc(){const s=Number(el('salary').value),o=Number(el('obligations').value),n=Number(el('duration').value);el('durationLabel').textContent=n+' شهراً';
 const valid=el('salary').value!==''&&el('obligations').value!==''&&s>=1000&&s<=100000&&o>=0&&o<=100000&&s*.3>o;
 el('error').textContent=valid?'':'أدخل بيانات صحيحة؛ يجب أن تقل الالتزامات عن 30% من الراتب.';

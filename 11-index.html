@@ -247,7 +247,13 @@
       .footer-social a svg { width: 18px; height: 18px; }
       .footer-social p { font-size: 12px; color: rgba(255,255,255,.72); }
     }
-  </style>
+  
+    /* Mobile: hero CTA buttons on one line, more compact */
+    @media (max-width: 640px) {
+      .hero-cta-btn { padding: 10px 8px !important; font-size: 13px !important; white-space: nowrap; gap: 6px !important; border-radius: 14px !important; }
+      .hero-cta-btn svg { width: 14px !important; height: 14px !important; flex: none; }
+    }
+</style>
 </head>
 <body class="antialiased text-[#0D5459]">
 
@@ -326,7 +332,7 @@
           <button
             type="button"
             onclick="document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' })"
-            class="w-full py-3.5 px-5 rounded-2xl bg-[#4DDBE5] hover:bg-[#3CC9D3] active:scale-[0.99] transition-all text-[#072A2C] font-extrabold text-sm shadow-lg shadow-[#4DDBE5]/25 flex items-center justify-center gap-2"
+            class="hero-cta-btn w-full py-3.5 px-5 rounded-2xl bg-[#4DDBE5] hover:bg-[#3CC9D3] active:scale-[0.99] transition-all text-[#072A2C] font-extrabold text-sm shadow-lg shadow-[#4DDBE5]/25 flex items-center justify-center gap-2"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <rect x="5" y="2.5" width="14" height="19" rx="2.5" />
@@ -337,7 +343,7 @@
 
           <a
             href="#calculator"
-            class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-gray-50 active:scale-[0.99] transition-all text-[#0D5459] font-extrabold text-sm shadow-md flex items-center justify-center gap-2"
+            class="hero-cta-btn w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-gray-50 active:scale-[0.99] transition-all text-[#0D5459] font-extrabold text-sm shadow-md flex items-center justify-center gap-2"
           >
             <span>احسب تمويلك</span>
           </a>
